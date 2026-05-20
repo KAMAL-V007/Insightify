@@ -1,0 +1,8 @@
+main
+.git/
+.github/
+.vscode/
+.gitignore
+.dockerignore
+Dockerfile
+go.sum

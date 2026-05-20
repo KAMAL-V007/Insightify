@@ -1,0 +1,17 @@
+{{- range $key, $val := .Values.services }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: pulse-{{ $val.name }} 
+
+spec:
+  selector:
+    app: {{ $val.name }}
+  ports: 
+   - protocol: TCP 
+     port: {{ $val.servicePort }}
+     targetPort: {{ $val.containerPort }}
+---
+{{- end }}
+
+  

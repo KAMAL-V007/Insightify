@@ -1,0 +1,33 @@
+{{- range $key, $val := .Values.services }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+   name: pulse-{{ $val.name }}
+   labels:
+     app: {{ $val.name }}
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ $val.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ $val.name }} 
+    spec:
+      containers:
+        - name: {{ $val.name }}
+          image: {{ $val.image }}:{{ $val.tag }}
+          imagePullPolicy: IfNotPresent
+          ports: 
+           - containerPort: {{ $val.containerPort }}
+          {{- if $val.env }}
+          env: 
+           {{- range $envKey, $envVal := $val.env }}
+           - name: {{ $envKey }}
+             value: {{ $envVal | quote }}
+            {{- end }}
+          {{- end }}
+---
+{{- end }}

@@ -1,12 +1,11 @@
-# Ignore the virtual environment
-venv/
-
-# Ignore Python cache files
 __pycache__/
-*.pyc
-
-# Ignore Docker and Git files
-Dockerfile
-.dockerignore
-.git
+*.py[cod]
+env/
+venv/
+.venv/
+.git/
+.github/
+.vscode/
 .gitignore
+.dockerignore
+Dockerfile

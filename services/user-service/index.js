@@ -12,13 +12,17 @@ const ANALYTICS_URL = process.env.ANALYTICS_SERVICE_URL || 'http://analytics-ser
 app.get('/health', (req, res) => res.send('User Service is healthy'));
 
 app.get('/dashboard', async (req, res) => {
+  console.log('GET /dashboard request received');
   try {
+    console.log(`Fetching stats from: ${ANALYTICS_URL}/stats`);
     const response = await axios.get(`${ANALYTICS_URL}/stats`);
+    console.log('Stats received from analytics:', response.data);
     res.json({
       service: 'User Service',
       analytics: response.data
     });
   } catch (error) {
+    console.error('Error fetching stats from analytics service:', error.message);
     res.status(500).json({ error: 'Could not fetch stats from analytics service' });
   }
 });
