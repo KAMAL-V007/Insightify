@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: pulse-platform
+  namespace: argocd
+spec:
+  project: default
+  source:
+    # This points to your GitHub repo
+    repoURL: https://github.com/kamal-v8/Insightify.git
+    targetRevision: HEAD
+    # This points to the folder containing your Helm Chart
+    path: project-2/k8s/helm/pulse-platform
+    helm:
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true # Deletes objects if you remove them from Git
+      selfHeal: true # Automatically fixes things if you manually change them in K8s
+
