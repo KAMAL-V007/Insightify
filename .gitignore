@@ -45,3 +45,6 @@ yarn-error.log*
 kind-config.yaml
 .terraform/
 terraform.tfstate*
+
+# CLI metadata
+.antigravitycli/
