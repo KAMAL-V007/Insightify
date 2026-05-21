@@ -13,7 +13,6 @@ services:
 
   analytics:
     name: analytics-service
-    replicaCount: 2
     image: analytics-service
     tag: v1
     containerPort: 8080
